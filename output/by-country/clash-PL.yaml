@@ -23,14 +23,12 @@ proxies:
   skip-cert-verify: true
   servername: pl2.omgcloud.ru
 - name: 🇵🇱 PL 03 - xiaohe
-  type: vless
-  server: 144.31.171.12
-  port: 443
-  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
+  type: ss
+  server: 51.83.225.123
+  port: 1080
+  cipher: aes-256-gcm
+  password: tQEAA77-kx0ciqh-3lu_pIlD
   udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: pl2.omgcloud.ru
 - name: 🇵🇱 PL 04 - xiaohe
   type: vless
   server: 144.31.171.12
@@ -50,12 +48,14 @@ proxies:
   skip-cert-verify: true
   servername: pl2.omgcloud.ru
 - name: 🇵🇱 PL 06 - xiaohe
-  type: ss
-  server: 51.83.225.123
-  port: 1080
-  cipher: aes-256-gcm
-  password: tQEAA77-kx0ciqh-3lu_pIlD
+  type: vless
+  server: 144.31.171.12
+  port: 443
+  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
   udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: pl2.omgcloud.ru
 - name: 🇵🇱 PL 07 - xiaohe
   type: vless
   server: 144.31.171.20
@@ -65,6 +65,18 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: pl2.omgcloud.ru
+- name: 🇵🇱 PL 08 - xiaohe
+  type: vless
+  server: 150.251.113.34
+  port: 443
+  uuid: d7d724b5-17ce-4f3c-877d-dfbf0f07afa1
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  reality-opts:
+    public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select
@@ -77,6 +89,7 @@ proxy-groups:
   - 🇵🇱 PL 05 - xiaohe
   - 🇵🇱 PL 06 - xiaohe
   - 🇵🇱 PL 07 - xiaohe
+  - 🇵🇱 PL 08 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -89,5 +102,6 @@ proxy-groups:
   - 🇵🇱 PL 05 - xiaohe
   - 🇵🇱 PL 06 - xiaohe
   - 🇵🇱 PL 07 - xiaohe
+  - 🇵🇱 PL 08 - xiaohe
 rules:
 - MATCH,PROXIES
